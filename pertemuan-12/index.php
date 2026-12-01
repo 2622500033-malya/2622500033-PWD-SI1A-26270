@@ -137,6 +137,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
+    // Menyiapkan kueri INSERT.
+    $sqlInsert = "INSERT INTO tbl_kontak_2622500033 
+                (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
     // PRG
     header("Location: index.php#contact");
     exit;
