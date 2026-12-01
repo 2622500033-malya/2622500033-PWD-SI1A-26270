@@ -142,6 +142,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
+    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+    if ($stmt) {
+        // Pengikatan parameter dan eksekusi statement.
+    } else {
+        $_SESSION["form_errors"] = [
+            "Kueri penyimpanan data gagal disiapkan."
+            ];
+
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+    }
+
     // PRG
     header("Location: index.php#contact");
     exit;
