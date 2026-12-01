@@ -24,8 +24,10 @@ while ($baris = mysqli_fetch_assoc($hasil)){
 var_dump($dataKontak);
 echo "</pre>";*/
 
+$errors = [];
 // P9: Memproses data formulir dan menyimpannya ke dalam session
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    // Pemrosesan data formulir dilakukan dalam blok ini
     $nama = trim((string) ($_POST['nama'] ?? ''));
     $email = trim((string) ($_POST['email'] ?? ''));
     $semesterForm = trim((string) ($_POST['semester'] ?? ''));
@@ -34,6 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $pesan = trim((string) ($_POST['pesan'] ?? ''));
     $tanggal = trim((string) ($_POST['tanggal'] ?? ''));
     $minat = $_POST['minat'] ?? [];
+
 
     // Checkbox dapat mengirimkan lebih dari satu nilai.
     if (!is_array($minat)) {
