@@ -1,6 +1,7 @@
 <?php
+session_start(); # P12
 require_once("fungsi.php");
-require_once("koneksi.php"); # P11
+require_once("koneksi.php"); # P12
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
 $sql = "SELECT * FROM tbl_kontak_2622500033";
