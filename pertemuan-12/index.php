@@ -25,18 +25,38 @@ var_dump($dataKontak);
 echo "</pre>";*/
 
 $errors = [];
-// P9: Memproses data formulir dan menyimpannya ke dalam session
+// P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Pemrosesan data formulir dilakukan dalam blok ini
-    $nama = trim((string) ($_POST['nama'] ?? ''));
-    $email = trim((string) ($_POST['email'] ?? ''));
-    $semesterForm = trim((string) ($_POST['semester'] ?? ''));
-    $jenisPesan = trim((string) ($_POST['jenis_pesan'] ?? ''));
-    $prodi = trim((string) ($_POST['prodi'] ?? ''));
-    $pesan = trim((string) ($_POST['pesan'] ?? ''));
-    $tanggal = trim((string) ($_POST['tanggal'] ?? ''));
-    $minat = $_POST['minat'] ?? [];
+    // Pemrosesan data formulir dilakukan dalam blok ini.
+    $nama = is_string($_POST["nama"] ?? null)
+    ? trim($_POST["nama"])
+    : "";
 
+    $email = is_string($_POST["email"] ?? null)
+    ? trim($_POST["email"])
+    : "";
+
+    $semesterForm = is_string($_POST["semester"] ?? null)
+    ? trim($_POST["semester"])
+    : "";
+
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+    ? trim($_POST["jenis_pesan"])
+    : "";
+
+    $prodi = is_string($_POST["prodi"] ?? null)
+    ? trim($_POST["prodi"])
+    : "";
+
+    $pesan = is_string($_POST["pesan"] ?? null)
+    ? trim($_POST["pesan"])
+    : "";
+
+    $tanggal = is_string($_POST["tanggal"] ?? null)
+    ? trim($_POST["tanggal"])
+    : "";
+
+    $minat = $_POST["minat"] ?? [];
 
     // Checkbox dapat mengirimkan lebih dari satu nilai.
     if (!is_array($minat)) {

@@ -4,3 +4,4 @@
   3.memeriksa kesiapan basis data dan tabel kontak 12 
   4.mengaktifkan session pada halaman utama P12 
   5.menambahkan pemeriksaan metode POST pada P12
+  6.mengambil dan menormalisasikan data formulir P12
