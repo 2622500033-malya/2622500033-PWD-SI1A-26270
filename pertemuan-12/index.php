@@ -27,7 +27,8 @@ echo "</pre>";*/
 $errors = [];
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Pemrosesan data formulir dilakukan dalam blok ini.
+
+    // Mengambil data teks dari formulir.
     $nama = is_string($_POST["nama"] ?? null)
     ? trim($_POST["nama"])
     : "";
@@ -68,10 +69,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    // Checkbox dapat mengirimkan lebih dari satu nilai.
-    if (!is_array($minat)) {
-        $minat = [];
-    }
 
     // Validasi nama.
     if (strlen($nama) < 3 || strlen($nama) > 50) {
@@ -134,6 +131,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "pesan"       => $pesan,
     ];
     
+    if (count($errors) > 0) {
+        $_SESSION["form_errors"] = $errors;
+        $_SESSION["old_input"] = $_SESSION["form_data"];
+        unset($_SESSION["status_validasi"]);
+    } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
@@ -159,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $pesan
          );
          
-        // Menjalankan statement.
+        // Menjalankan kueri INSERT.
         if (mysqli_stmt_execute($stmt)) {
             $_SESSION["status_validasi"] = 
             "Data berhasil disimpan ke database.";
@@ -186,11 +188,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["old_input"] = $oldInput;
             unset($_SESSION["status_validasi"]);
     }
+}
 
-    // PRG
+    // Mengarahkan kembali browser ke halaman GET.
     header("Location: index.php#contact");
     exit;
 }
+
+// P12: Mengambil pesan sementara dari session setelah direct.
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? '';
+$oldInput = $_SESSION["old_input"] ?? [];
+
+// Menghapus data sementara agar hanya ditampilkan satu kali.
+unset($_SESSION["form_errors"]);
+unset($_SESSION["old_input"]);
+unset($_SESSION["status_validasi"]);
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -386,6 +399,18 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                     Profil Github saya
                 </a>.
             </p>
+
+            <?php if (count($errors) > 0) : ?>
+                <ul class="form-feedback-error">
+                    <?php foreach ($errors as $error) : ?>
+                        <li><?= bersihkan($error); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php elseif ($statusValidasi !== '') : ?>
+                <p class="form-feedback-success">
+                    <?= bersihkan($statusValidasi); ?>
+                </p>
+            <?php endif; ?>
 
             <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
 
