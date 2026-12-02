@@ -13,3 +13,4 @@
   12.mengikat parameter kueri INSERT menggunakan MySQLi
   13.menjalankan kueri INSERT menggunakan MySQLi
   14.menutup statement setelah proses INSERT 12
+  15.menguji penyimpanan data dan penanganan INSERT P12
