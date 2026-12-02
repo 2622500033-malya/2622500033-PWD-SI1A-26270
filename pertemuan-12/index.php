@@ -87,7 +87,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
 
     if ($semesterValid === false || $semesterForm < 1 || $semesterForm > 14) {
-        $errors[] = "Semester harus berupa angka 1 hingga 14.";
+        $errors[] = "Semester harus berupa angka 1 sampai 14.";
     }
 
     // Validasi tanggal.
@@ -133,7 +133,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "prodi"       => $prodi,
         "pesan"       => $pesan,
     ];
-
+    
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
@@ -175,10 +175,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             unset($_SESSION["status_validasi"]);
         }
 
-        mysqli_stmt_close($stmt);
+        mysqli_stmt_close($stmt); 
 
         // Pengikatan parameter dan eksekusi statement.
-    } else {
+        } else {
         $_SESSION["form_errors"] = [
             "Kueri penyimpanan data gagal disiapkan."
             ];
