@@ -67,3 +67,23 @@
 
   catatan : tidak ada 
 
+ ## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key 
+ 
+**Hasil pemeriksaan tautan Edit:** 
+ 
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil | 
+|---|---|---|---| 
+| 1| Dipilih | `id=1` | Sesuai | 
+| 2 | Dipilih | `id=2` | Sesuai | 
+ 
+**Contoh URL yang dihasilkan:** 
+ - Record ID 1: 'http://localhost/2622500033-PWD-SI1A-26270/pertemuan-13/index.php?id=1#contact'
+ - Record ID 2: 'http://localhost/2622500033-PWD-SI1A-26270/pertemuan-13/index.php?id=2#contact'
+**Catatan hasil pengujian:** 
+ 
+Semua data yang di input dan diperiksa telah sesuai dengan data awal.
+ 
+**Status pengujian:** Berhasil
+ 
+**Catatan kendala:** 
+"Tidak ada".

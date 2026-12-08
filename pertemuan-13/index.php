@@ -521,6 +521,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             <section> 
               <!-- Data kontak ditampilkan di sini. --> 
               <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p> 
+              <!-- P13 -->
+               <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">edit</a></p>
               <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p> 
               <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p> 
               <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p> 
