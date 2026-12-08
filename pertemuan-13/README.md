@@ -45,7 +45,7 @@
   P13 dapat diakses melalui localhost dan data kontak dapat ditampilkan.
 
   **Status pemeriksaan:**
-  berhasill
+  berhasil
 
   **Catatan Kendala:**
   tidak ada 
@@ -87,3 +87,27 @@ Semua data yang di input dan diperiksa telah sesuai dengan data awal.
  
 **Catatan kendala:** 
 "Tidak ada".
+
+  ## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET 
+
+  **Hasil pengujian:**
+  | Parameter ID | Kondisi yang Diuji      | Hasil Aktual   |
+  | ------------ | ------------------------| ------------   |
+  | '9'          | Bilangan bulat positif  | Lolos validasi |
+  | 'abc'        | Bukan bilangan bulat    | Diterima       |
+  | '0'          | Di bawah atas minimal 1 | Diterima       |
+
+  **Contoh yang Diuji:**
+  -ID valid : 'index.php?id=1#contact'
+  -ID yang tidak valid : 'index.php?id=abc#contact'
+  -IDyan tidak valid : 'index.php?id=0#contact'
+
+  **Catatan Hasil Pengujian:**
+  ID Valid tidak menghasilkan pesan kesalahan karena parameternya tidak digantikan, nilai 'abc' dan
+  '0' menghasilkan 'ID data tidak valid.'.
+
+  **Status Pengujian:**
+  berhasil
+
+  **Catatan Kendala:**
+  error karna salah penempatan dan kurang kata
