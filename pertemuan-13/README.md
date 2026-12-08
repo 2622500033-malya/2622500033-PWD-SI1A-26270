@@ -14,7 +14,7 @@
 
   catatan kendala : tidak ada 
 
-  ## B.1 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
+  ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
   **Lokasi direktori proyek:**
    'C:/laragon/www/pwd/2622500033-PWD-SI1A-26270/pertemuan-13' 
 
@@ -49,3 +49,21 @@
 
   **Catatan Kendala:**
   tidak ada 
+
+ ## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+  -nama basis data : db_pwd_26225000333
+  -nama tabel : tbl_kontak_2622500033
+  -atribut primary key : id
+  -tipe data id : INT
+  -AUTO_INCREMENT : Ya
+  -jumlah record saat pemeriksaan : 6
+  -record tersedia untuk pengujian : 6
+
+  hasil pemeriksaan 
+  -basis data tersedia : ya
+  -tabel kontak tersedia : ya
+  -primary key dan AUTO_INCREMENT sesuai : ya
+  -record kontak tersedia : ya
+
+  catatan : tidak ada 
+
