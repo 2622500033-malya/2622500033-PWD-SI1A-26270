@@ -490,7 +490,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         placeholder="Masukkan nama lengkap"
                         minlength="3"
                         maxlength="50"
-                        required />
+                        required
+                        value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
@@ -502,7 +503,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         id="email"
                         name="email"
                         placeholder="2622500033@mahasiswa.atmaluhur.ac.id"
-                        required />
+                        required
+                        value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
@@ -515,7 +517,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         name="semester"
                         min="1"
                         max="14"
-                        required />
+                        required
+                        value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
@@ -526,7 +529,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         type="date"
                         id="tanggal"
                         name="tanggal"
-                        required />
+                        required
+                        value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" />
                 </div>
 
                 <div class="form-group">
@@ -568,7 +572,9 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         name="pesan"
                         maxlength="300"
                         placeholder="Tulis pesan Anda"
-                        required></textarea>
+                        required>
+                        <?= bersihkan($nilaiForm["pesan"] ?? "") ?>
+                    </textarea>
                 </div>
 
                 <button type="submit">Kirim</button>
