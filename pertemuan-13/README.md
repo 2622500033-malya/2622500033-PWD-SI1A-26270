@@ -236,3 +236,33 @@ Hasil larik: `["HTML", "CSS"]`
  
 **Catatan kendala:** 
 "Tidak ada".
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select 
+ 
+**Data pilihan pada record yang diuji:** 
+ - ID record: [Isi ID record] 
+ - Jenis pesan: Pertanyaan
+ - Minat: HTML 
+ - Program studi: Sistem Informasi
+ 
+**Hasil pemeriksaan formulir edit:** 
+ 
+| Elemen               | Data pada record        | Hasil tampilan        | 
+| -------------------- | ----------------------- | --------------------- | 
+| Radio jenis pesan    | [Nilai record]          | [Sesuai]              | 
+| Checkbox HTML        | [Dipilih]               | [Sesuai]              | 
+| Checkbox CSS         | [Dipilih]               | [Sesuai]              | 
+| Select program studi | [Nilai record]          | [Sesuai]              | 
+ 
+**Pemeriksaan formulir tambah:** 
+ - Radio jenis pesan: Sesuai
+ - Checkbox minat: Sesuai 
+ - Select program studi: Sesuai 
+ 
+**Catatan hasil pengujian:** 
+sesuai dengan data record dan mekanisme old input pada formulir tambah tetap berfungsi. 
+ 
+**Status pengujian:** Berhasil 
+ 
+**Catatan kendala:** 
+"Tidak ada".

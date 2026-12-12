@@ -221,17 +221,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             unset($_SESSION["form_errors"]);
             unset($_SESSION["old_input"]);
 
-        // P13: Menentukan mode formulir dan status record.
-        $modeEdit = isset($_GET["id"]);
-        $recordDitemukan = $dataEdit !== null;
 
-        // Menentukan sumber nilai awal formulir.
-        $nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
-
-        // Mengubah data minat dari database menjadi larik.
-        $minatForm = $recordDitemukan
-            ? array_map("trim", explode(", ", $dataEdit["minat"]))
-            : ($oldInput["minat"] ?? []);
 
         } else {
             $_SESSION["form_errors"] = [
@@ -269,6 +259,21 @@ $oldInput = $_SESSION["old_input"] ?? [];
 unset($_SESSION["form_errors"]);
 unset($_SESSION["old_input"]);
 unset($_SESSION["status_validasi"]);
+
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// Mengubah data minat dari database menjadi larik.
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
+
+// P11: Pengujian sementara hasil pengambilan data.
+/*echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>";*/
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
@@ -536,20 +541,24 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 <div class="form-group">
                     <p>Jenis Pesan</p>
 
-                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required
+                     <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
                     <label for="pertanyaan">Pertanyaan</label>
 
-                    <input type="radio" id="saran" name="jenis_pesan" value="saran" />
+                    <input type="radio" id="saran" name="jenis_pesan" value="saran" 
+                    <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
                     <label for="saran">Saran</label>
                 </div>
 
                 <div class="form-group">
                     <p>Topik yang Diminati</p>
 
-                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
+                    <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> />
                     <label for="minat-html">HTML</label>
 
-                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" 
+                    <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?> />
                     <label for="minat-css">CSS</label>
                 </div>
 
@@ -558,8 +567,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
 
                     <select class="input-form" id="prodi" name="prodi" required>
                         <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI">Sistem Informasi</option>
-                        <option value="TI">Teknik Informatika</option>
+                        <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                        <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
                     </select>
                 </div>
 
