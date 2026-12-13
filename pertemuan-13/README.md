@@ -79,8 +79,9 @@
 **Contoh URL yang dihasilkan:** 
  - Record ID 1: 'http://localhost/2622500033-PWD-SI1A-26270/pertemuan-13/index.php?id=1#contact'
  - Record ID 2: 'http://localhost/2622500033-PWD-SI1A-26270/pertemuan-13/index.php?id=2#contact'
+
 **Catatan hasil pengujian:** 
- 
+
 Semua data yang di input dan diperiksa telah sesuai dengan data awal.
  
 **Status pengujian:** Berhasil
@@ -100,7 +101,7 @@ Semua data yang di input dan diperiksa telah sesuai dengan data awal.
   **Contoh yang Diuji:**
   -ID valid : 'index.php?id=1#contact'
   -ID yang tidak valid : 'index.php?id=abc#contact'
-  -IDyan tidak valid : 'index.php?id=0#contact'
+  -ID yang tidak valid : 'index.php?id=0#contact'
 
   **Catatan Hasil Pengujian:**
   ID Valid tidak menghasilkan pesan kesalahan karena parameternya tidak digantikan, nilai 'abc' dan
@@ -266,3 +267,29 @@ sesuai dengan data record dan mekanisme old input pada formulir tambah tetap ber
  
 **Catatan kendala:** 
 "Tidak ada".
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit 
+
+### 1. Mode Tambah
+ - Tombol Kirim: Ditampilkan 
+ - Tombol Batal: Ditampilkan 
+ - Validasi JavaScript: Berfungsi
+
+### 2. Mode Edit 
+- Data awal formulir: Sesuai
+- Tombol Kirim: Tidak ditampilkan 
+- Tombol Batal: Tidak ditampilkan
+- Keterangan penyimpanan perubahan P14: Ditampilkan
+- Pengiriman formulir edit: Dicegah 
+
+**Catatan hasil pengujian:** 
+berhasil  
+
+**Batas implementasi P13:** 
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan 
+pada P14. 
+
+**Status pengujian:** Berhasil 
+
+**Catatan kendala:** 
+"Tidak ada" 
