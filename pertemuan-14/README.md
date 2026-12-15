@@ -357,3 +357,14 @@ berhasil
 berhasil
 
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE 
+ - Fungsi: `mysqli_prepare()` 
+ - Koneksi: `$koneksi` 
+ - Kueri: `$sqlUpdate` 
+ - Variabel statement: `$stmtUpdate` 
+ 
+**Hasil pemeriksaan aktual:** 
+berhasil
+ 
+**Status:** Selesai
