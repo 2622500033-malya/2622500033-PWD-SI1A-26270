@@ -164,12 +164,12 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
     
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;
-        $_SESSION["old_input"] = $_SESSION["form_data"];
+        $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
+    } elseif ($aksiForm ==="update") {
+        // Proses UPDATE dikembangkan pada bagian G.
     } else {
-    // Menggabungkan pilihan minat menjadi satu teks.
-    $minat = implode(", ", $minatValid);
-
+        // Proses CREATE tetap dipertahankan.
     // Menyiapkan kueri INSERT.
     $sqlInsert = "INSERT INTO tbl_kontak_2622500033 
                 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
