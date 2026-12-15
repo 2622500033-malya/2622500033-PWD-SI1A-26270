@@ -484,8 +484,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
 
             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-                action="index.php" method="post" novalidate
-                <?= !$modeEdit ? 'onsubmit="return false;"' : '' ?>>
+                action="index.php" method="post" novalidate>
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
                 <div class="form-group">

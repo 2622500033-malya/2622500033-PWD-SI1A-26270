@@ -50,7 +50,6 @@ formulir tambah :  berhasil
 "Tidak ada".
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
- 
 **Lokasi direktori proyek:** 
 `C: \laragon \www\pwd\[direktori-proyek] \pertemuan-14\` 
  
@@ -107,7 +106,6 @@ berhasil
 "Tidak ada".
 
 ## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data 
- 
 Materi yang telah dipelajari: 
 1. Alur UPDATE tahap kedua. 
 2. Pengiriman data formulir edit menggunakan POST. 
@@ -139,4 +137,18 @@ pengembangan P14.
 **Hasil pemeriksaan aktual:** 
 berhasil. 
  
-**Status pemeriksaan:** Selesai 
+**Status pemeriksaan:** Selesai.
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit 
+ - Berkas: `index.php` 
+ - Lokasi perubahan: Elemen pembuka `#contactForm` 
+ - Metode pengiriman: `POST` 
+ - Atribut `onsubmit="return false;"`: Sudah dihapus
+ 
+**Hasil pemeriksaan aktual:**  
+berhasil.
+ 
+**Status:** Selesai 
+ 
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan 
+pada tahap berikutnya. 
