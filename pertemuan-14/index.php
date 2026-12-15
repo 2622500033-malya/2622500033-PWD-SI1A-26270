@@ -216,7 +216,8 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
             $jenisPesan,
             $minat,
             $prodi,
-            $pesan
+            $pesan,
+            $idUpdate
          );
          
         // Menjalankan kueri INSERT.

@@ -368,3 +368,15 @@ berhasil
 berhasil
  
 **Status:** Selesai
+
+## G.4 Pengikatan Parameter UPDATE 
+ - Fungsi: `mysqli_stmt_bind_param()` 
+ - Statement: `$stmtUpdate` 
+ - String tipe: `ssisssssi` 
+ - Jumlah parameter: 9 
+ - Primary key: `$idUpdate` 
+ 
+**Hasil pemeriksaan aktual:** 
+berhasil
+
+**Status:** Selesai
