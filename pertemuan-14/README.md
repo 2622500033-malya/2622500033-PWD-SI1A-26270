@@ -380,3 +380,16 @@ berhasil
 berhasil
 
 **Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE 
+ - Fungsi eksekusi: `mysqli_stmt_execute()` 
+ - Statement: `$stmtUpdate` 
+ - Pesan keberhasilan: `$_SESSION["status_validasi"]` 
+ - Pesan kegagalan: `$_SESSION["form_errors"]` 
+ - Pemertahanan nilai masukan: `$_SESSION["old_input"]` 
+ - Penutupan statement: `mysqli_stmt_close()` 
+ 
+**Hasil pemeriksaan aktual:** 
+berhasil
+ 
+**Status:** Selesai

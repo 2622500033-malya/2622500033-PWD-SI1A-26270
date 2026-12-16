@@ -204,10 +204,10 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
 
     $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
-    if ($stmt) {
+    if ($stmtUpdate) {
          // Mengikat nilai ke parameter kueri.
          mysqli_stmt_bind_param(
-            $stmt,
+            $stmtUpdate,
             "ssisssss",
             $nama,
             $email,
@@ -221,25 +221,16 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
          );
          
         // Menjalankan kueri INSERT.
-        if (mysqli_stmt_execute($stmt)) {
-            $_SESSION["status_validasi"] = 
-            "Data berhasil disimpan ke database.";
-
-            unset($_SESSION["form_errors"]);
-            unset($_SESSION["old_input"]);
-
-
+        if (mysqli_stmt_execute($stmtUpdate)) {
+            $_SESSION["status_validasi"] =  "Perubahan data berhasil disimpan."; 
+            unset($_SESSION["form_errors"], $_SESSION["old_input"]); 
 
         } else {
-            $_SESSION["form_errors"] = [
-                "Data gagal disimpan ke database."
-                ];
-
+            $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
             $_SESSION["old_input"] = $oldInput;
-            unset($_SESSION["status_validasi"]);
         }
 
-        mysqli_stmt_close($stmt); 
+        mysqli_stmt_close($stmtUpdate); 
 
         // Pengikatan parameter dan eksekusi statement.
         } else {
