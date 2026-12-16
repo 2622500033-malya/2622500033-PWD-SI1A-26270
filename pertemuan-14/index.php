@@ -490,7 +490,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
              <?php elseif (!$modeEdit): ?> 
                <input type="hidden" name="aksi" value="tambah" /> 
              <?php endif; ?> 
-             
+
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
                 <div class="form-group">
@@ -602,7 +602,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 <button type="submit">Kirim</button>
                 <button type="reset">Batal</button>
                 <?php endif; ?>
-                </form>
+            
+            </form>
 
       <?php if (isset($_GET["id"])): ?>
         <p><?= bersihkan($pesanEdit); ?></p>
