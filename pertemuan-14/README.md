@@ -7,7 +7,6 @@
  - Baseline: Kode final P13 
  
 ## Ruang Lingkup P14 
- 
 Pengembangan P14 melanjutkan aplikasi P13 dengan menambahkan proses validasi dan penyimpanan 
 perubahan data melalui operasi UPDATE pada tabel `tbl_kontak_2622500033`. 
  
@@ -90,6 +89,7 @@ berhasil
  - Tipe data `id`: `INT` - `AUTO_INCREMENT`: Ya 
  - Jumlah record saat pemeriksaan:9 
  - Record yang tersedia untuk pengujian: 9
+
 **Hasil pemeriksaan:** 
  - Basis data tersedia: Ya 
  - Tabel kontak tersedia: Ya 
@@ -508,6 +508,21 @@ Sesuai
 - Deklarasi `$hasOldInput`: Sesuai
 - Penghapusan `$_SESSION["old_input"]`: Sesuai
 - Urutan penempatan kode: Sesuai
+
+**Catatan hasil pemeriksaan:** 
+berhasil
+
+**Status pemeriksaan:** 
+Sesuai
+
+**Catatan kendala:** 
+"Tidak ada".
+
+## I.3 Penentuan Sumber Nilai Formulir 
+**Hasil pemeriksaan kode:** 
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
 
 **Catatan hasil pemeriksaan:** 
 berhasil
