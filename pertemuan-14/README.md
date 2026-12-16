@@ -393,3 +393,22 @@ berhasil
 berhasil
  
 **Status:** Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE 
+**Hasil pemeriksaan kode:** 
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya 
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+
+**Catatan hasil pemeriksaan:** 
+berhasil
+
+**Status:** 
+Selesai
+
+**Catatan kendala:** 
+"Tidak ada".
