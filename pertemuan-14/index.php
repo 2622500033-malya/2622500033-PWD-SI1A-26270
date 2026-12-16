@@ -192,6 +192,7 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
         ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
         $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate); 
         }
+
     if ($stmtUpdate) {
          // Mengikat nilai ke parameter kueri.
          mysqli_stmt_bind_param(
@@ -227,8 +228,15 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
     }
 }
 
+        // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal. 
+         $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0); 
+ 
+         $tujuan = $updateGagal 
+          ? "index.php?id=" . $idUpdate . "#contact" 
+            : "index.php#contact";
+
     // Mengarahkan kembali browser ke halaman GET.
-    header("Location: index.php#contact");
+    header("Location: " . $tujuan);
     exit;
 }
 
