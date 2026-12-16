@@ -100,7 +100,7 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
       $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."]; 
       $_SESSION["old_input"] = []; 
       $_SESSION["blokir_form"] = true; 
-      
+
       header("Location: index.php#contact"); 
       exit; 
     } 
@@ -490,6 +490,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
              <?php elseif (!$modeEdit): ?> 
                <input type="hidden" name="aksi" value="tambah" /> 
              <?php endif; ?> 
+             
                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
                 <div class="form-group">

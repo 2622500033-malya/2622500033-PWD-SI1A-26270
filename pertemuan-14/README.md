@@ -584,3 +584,22 @@ Berhasil
 
 **Catatan kendala:** 
 "Tidak ada".
+
+## J.1 Memastikan Pemisahan Aksi Formulir 
+**Hasil pemeriksaan formulir tambah:** 
+- Nilai `aksi`: tambah 
+- Primary key: Tidak dikirimkan 
+
+**Hasil pemeriksaan formulir edit:** 
+- Nilai `aksi`: update 
+- Primary key: 1
+
+**Hasil pemeriksaan record tidak ditemukan:** 
+- Aksi UPDATE: Tidak dikirimkan 
+- Primary key UPDATE: Tidak dikirimkan 
+
+**Catatan hasil pemeriksaan:** 
+berhasil
+
+**Status:** 
+Selesai
