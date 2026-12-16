@@ -480,6 +480,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 </p>
             <?php endif; ?>
 
+            <?php if (!$blokirForm): ?> 
+
             <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
                 <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
                 action="index.php" method="post" novalidate>
@@ -604,6 +606,8 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                 <?php endif; ?>
             
             </form>
+
+            <?php endif; ?> 
 
       <?php if (isset($_GET["id"])): ?>
         <p><?= bersihkan($pesanEdit); ?></p>

@@ -623,3 +623,16 @@ berhasil
 
 **Status:** 
 Selesai.
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir - 
+Kondisi penampilan: `if (!$blokirForm)` 
+- Pengujian kondisi normal: Formulir ditampilkan 
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan 
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus 
+
+**Catatan hasil pengujian:** 
+berhasil
+
+**Status:**
+Selesai.
