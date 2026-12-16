@@ -447,7 +447,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
         <section id="contact">
             <h2>Kontak</h2>
 
-            <?php if ($pesanKesalahan !== ''): ?>
+            <?php if ($pesanKesalahan !== ""): ?>
                 <p class="form-feedback-error">
                     <?= bersihkan($pesanKesalahan); ?>
                 </p>
@@ -466,7 +466,7 @@ $pesanKesalahan = $pesanKesalahan ?? '';
                         <li><?= bersihkan($error); ?></li>
                     <?php endforeach; ?>
                 </ul>
-            <?php elseif ($statusValidasi !== '') : ?>
+            <?php elseif ($statusValidasi !== "") : ?>
                 <p class="form-feedback-success">
                     <?= bersihkan($statusValidasi); ?>
                 </p>
