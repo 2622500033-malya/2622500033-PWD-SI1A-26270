@@ -240,10 +240,11 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
     exit;
 }
 
-// P12: Mengambil pesan sementara dari session setelah direct.
+// P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? '';
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]);   
 // P14 
 $blokirForm = $_SESSION["blokir_form"] ?? false; 
 
