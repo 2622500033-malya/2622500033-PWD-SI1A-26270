@@ -140,7 +140,7 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
     if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus 
     berupa angka 1 sampai 14."; 
     $tanggalValid = false; 
-    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) { 
+    if (preg_match('/^\d{4}-\d{2}-\d    $/', $tanggal)) { 
   $bagianTanggal = explode("-", $tanggal); 
   $tanggalValid = checkdate((int) $bagianTanggal[1], (int) $bagianTanggal[2], (int) $bagianTanggal[0]); 
 } 
@@ -259,10 +259,10 @@ unset($_SESSION["blokir_form"]);
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan sumber nilai awal formulir.
+// P14: Modif penentuan sumber nilai awal formulir. 
 $nilaiForm = ($recordDitemukan  && !$hasOldInput) ? $dataEdit : $oldInput; 
 
-// Mengubah data minat dari database menjadi larik.
+// P14: Modif mengubah data minat dari database menjadi larik. 
 $minatForm = ($recordDitemukan && !$hasOldInput) 
 ? array_map("trim", explode(",", $dataEdit["minat"]))
 : ($oldInput["minat"] ?? []);

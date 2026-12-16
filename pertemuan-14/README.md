@@ -532,3 +532,34 @@ Sesuai
 
 **Catatan kendala:** 
 "Tidak ada".
+
+Catat hasil pengujian aktual pada 
+pertemuan
+14
+\
+README.md. 
+## I.4 Pengujian Pemertahanan Nilai Formulir 
+**Data record yang diuji:** 
+- ID record: 9
+- Nama: Risva Auvira
+
+**Hasil pengujian:** 
+| Elemen formulir      | Hasil tampilan        | 
+| -------------------- | --------------------- | 
+| Nama                 | Sesuai                | 
+| Email                | Sesuai                | 
+| Semester             | tidak sesuai          | 
+| Tanggal              | Sesuai                | 
+| Radio jenis pesan    | Sesuai                | 
+| Checkbox minat       | Sesuai                | 
+| Select program studi | Sesuai                | 
+| Pesan                | Sesuai                | 
+
+**Catatan hasil pengujian:** 
+gagal berhasil ditampilkan kembali.
+
+**Status pengujian:** 
+Berhasil
+
+**Catatan kendala:** 
+"Tidak ada".
