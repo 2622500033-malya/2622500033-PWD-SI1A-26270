@@ -563,3 +563,24 @@ Berhasil
 
 **Catatan kendala:** 
 "Tidak ada".
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan 
+**Hasil pengujian primary key tidak valid:** 
+- ID yang diuji:-90, 0 
+- Pesan kesalahan: Ditampilkan
+- Formulir: Diblokir
+
+**Hasil pengujian record tidak ditemukan:** 
+- ID yang diuji: 6
+- Pesan kesalahan: Ditampilkan 
+- Formulir edit: Ditampilkan 
+- Tombol Simpan Perubahan: Tidak ditampilkan
+
+**Catatan hasil pengujian:** 
+berhasil
+
+**Status pengujian:** 
+Berhasil
+
+**Catatan kendala:** 
+"Tidak ada".
