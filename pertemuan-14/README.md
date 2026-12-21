@@ -636,3 +636,23 @@ berhasil
 
 **Status:**
 Selesai.
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ 
+**Data record yang diuji:** 
+ - ID record: 5
+ - Nama sebelum UPDATE: ojan
+ - Nama setelah UPDATE: ojan
+ 
+**Hasil pengujian:** 
+ - Proses UPDATE: Berhasil 
+ - Pesan keberhasilan: Ditampilkan 
+ - Data terbaru pada READ: Ditampilkan 
+ - Kesesuaian data hasil READ: Sesuai
+ 
+**Catatan hasil pengujian:** 
+berhasil
+
+**Status:** Berhasil
+ 
+**Catatan kendala:** 
+"Tidak ada".
