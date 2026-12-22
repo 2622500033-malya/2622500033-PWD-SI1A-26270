@@ -30,4 +30,4 @@ tabel tidak termasuk dalam pembahasan P15.
 CRUD. 
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel. 
 - Status: Ruang lingkup pengembangan telah dipahami. 
-- Perubahan kode: Belum dilakukan pada tahap ini. 
+- Perubahan kode: Belum dilakukan pada tahap ini .
