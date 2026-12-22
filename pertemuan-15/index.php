@@ -85,13 +85,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
     $idUpdate = null;
 
-    // P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+    // P14: Menambahkan aksi hapus.
     if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
         $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
         $_SESSION["blokir_form"] = true;
         header("Location: index.php#contact");
         exit;
     }
+
+    // P15: Memvalidasi primary key sebelum proses DELETE. 
+if ($aksiForm === "hapus") { 
+  $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : ""; 
+  $idHapus = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]); 
+ 
+  if ($idHapus === false) { 
+    $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
+       unset($_SESSION["status_validasi"], $_SESSION["old_input"]); 
+  } else { 
+    // Proses DELETE ditambahkan pada bagian E. 
+  } 
+ 
+  header("Location: index.php#contact"); 
+  exit; 
+} 
 
     // P14: Memvalidasi primary key sebelum proses UPDATE.
     if ($aksiForm === "update") {
