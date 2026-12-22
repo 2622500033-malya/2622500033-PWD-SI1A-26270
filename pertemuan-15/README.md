@@ -122,3 +122,4 @@ Berhasil
  - Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`. 
  - Status: Kode validasi telah ditambahkan. 
  - Pengujian fungsional: Dilakukan pada tahap G. 
+ - Status: Kode DELETE telah ditambahkan. 
