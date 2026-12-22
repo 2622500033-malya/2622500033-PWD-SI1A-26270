@@ -123,3 +123,11 @@ Berhasil
  - Status: Kode validasi telah ditambahkan. 
  - Pengujian fungsional: Dilakukan pada tahap G. 
  - Status: Kode DELETE telah ditambahkan. 
+ 
+ ### F. Menerapkan PRG dan Flash Message 
+- Pengalihan: `index.php#contact` setelah pemrosesan DELETE. 
+- Pola: Post - Redirect - Get (PRG). 
+- Pesan: Keberhasilan dan kesalahan melalui session. 
+- Penampilan pesan: Menggunakan mekanisme flash message P14. 
+- Pengujian fungsional: Dilakukan pada tahap G. 
+- Status: Pemeriksaan kode selesai. 
