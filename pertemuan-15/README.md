@@ -4,7 +4,6 @@
  - Mata kuliah: Pemrograman Web Dasar - Pertemuan: 15 - Topik: CRUD – DELETE melalui POST dan Persiapan UAS - Direktori pengembangan: `pertemuan-15/` - Baseline: Kode final P14 
  
 ## Ruang Lingkup P15 
- 
 Pengembangan P15 melanjutkan aplikasi P14 dengan menambahkan operasi DELETE pada tabel 
 `tbl_kontak_nim` serta mengintegrasikan operasi CRUD. 
  
@@ -24,7 +23,6 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 tabel tidak termasuk dalam pembahasan P15. 
  
 ## Catatan Tahapan Pengembangan 
- 
 ### Tahap A – Pendahuluan 
  - Posisi P15: Melanjutkan aplikasi P14 dengan menambahkan operasi DELETE dan mengintegrasikan 
 CRUD. 
@@ -42,6 +40,39 @@ CRUD.
  
 **Catatan hasil pemeriksaan:** 
 berhasil
+ 
+**Status pemeriksaan:** Berhasil
+ 
+**Catatan kendala:** "Tidak ada".
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan 
+**Lokasi direktori proyek:** 
+`C: \laragon \www\pwd\[direktori-proyek] \pertemuan-15\` 
+ 
+**Hasil pemeriksaan struktur direktori:** 
+ - `index.php`: Tersedia
+ - `fungsi.php`: Tersedia
+ - `koneksi.php`: Tersedia
+ - `script.js`: Tersedia 
+ - `style.css`: Tersedia 
+ - `README.md`: Tersedia
+ - `db-p14-db_pwd_nim.sql`: Tidak tersedia
+ - Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+ 
+**Hasil pemeriksaan layanan:** 
+ - Apache: Berjalan 
+ - MySQL: Berjalan 
+ 
+**Alamat aplikasi P15:** 
+http://localhost/2622500033-PWD-SI1A-26270/pertemuan-15/
+ 
+**Hasil pengujian aplikasi:** 
+ - Halaman utama: Dapat diakses
+ - Tampilan profil dan navigasi: Sesuai 
+ - Penyajian data kontak: Data berhasil ditampilkan
+ 
+**Catatan hasil pemeriksaan:** 
+Berhasil
  
 **Status pemeriksaan:** Berhasil
  
