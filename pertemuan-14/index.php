@@ -55,6 +55,7 @@ if (isset($_GET["id"])) {
 
             if (!mysqli_stmt_execute($stmtEdit)) {
                 $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
+                mysqli_stmt_close($stmtEdit);
             } else {
                 $hasilEdit = mysqli_stmt_get_result($stmtEdit);
 
@@ -69,7 +70,7 @@ if (isset($_GET["id"])) {
                         $pesanEdit = "Data berhasil ditemukan.";
                     }
                     mysqli_free_result($hasilEdit);
-                    mysqli_stmt_close($stmtEdit);
+
                 }
             }
         }
@@ -191,12 +192,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $hasilCek = mysqli_stmt_get_result($stmtCek);
                 $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
 
-                if ($hasilCek) {
+                if ($hasilCek) 
                     mysqli_free_result($hasilCek);
                 }
-            }
-        }
-        if ($stmtCek) {
+
             mysqli_stmt_close($stmtCek);
         }
 
@@ -241,6 +240,52 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     } else {
         // Proses CREATE tetap dipertahankan.
+        $minat = implode(", ", $minatValid);
+      $sqlInsert = "INSERT INTO tbl_kontak_2622500033
+                (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+      $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+      if ($stmt) {
+        mysqli_stmt_bind_param(
+        $stmt,
+        "ssisssss",
+        $nama,
+        $email,
+        $semesterValid,
+        $tanggal,
+        $jenisPesan,
+        $minat,
+        $prodi,
+        $pesan
+        );
+
+        if (mysqli_stmt_execute($stmt)) {
+          $_SESSION["status_validasi"] =
+            "Data berhasil disimpan ke database.";
+
+          unset($_SESSION["form_errors"]);
+          unset($_SESSION["old_input"]);
+
+        } else {
+          $_SESSION["form_errors"] = [
+            "Data gagal disimpan ke database."
+          ];
+
+          $_SESSION["old_input"] = $oldInput;
+          unset($_SESSION["status_validasi"]);
+        }
+
+        mysqli_stmt_close($stmt);
+      } else {
+        $_SESSION["form_errors"] = [
+          "Kueri penyimpanan data gagal disiapkan."
+        ];
+
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+      }
     }
 
     // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
@@ -659,9 +704,10 @@ $pesanKesalahan = $pesanKesalahan ?? '';
             [<?= bersihkan($nim); ?>]
         </p>
     </footer>
-
+    <hr>
+    <a href="../">Kembali Ke Halaman Utama</a>
     <script src="script.js"></script>
-
+    
 </body>
 
 </html>
